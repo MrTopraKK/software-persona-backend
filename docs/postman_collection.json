@@ -1,0 +1,47 @@
+{
+  "info": {
+    "name": "TaskFlow Görev Yönetimi API - Temel CRUD",
+    "description": "Postman Runner'da sırayla çalıştırın. Oluşturulan görev kimliği aynı koleksiyonun sonraki isteklerinde kullanılır.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "taskId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Servis sağlıklı', () => pm.response.to.have.status(200));", "pm.expect(pm.response.json().status).to.eql('ok');"] } }]
+    },
+    {
+      "name": "1 · Görev oluştur",
+      "request": {
+        "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"API entegrasyonunu tamamla\",\n  \"description\": \"Ödeme servisi için entegrasyonu bitir ve dokümante et.\",\n  \"assignee\": \"Ada Yılmaz\",\n  \"project\": \"Ödeme Platformu\",\n  \"priority\": \"high\"\n}" },
+        "url": "{{baseUrl}}/api/tasks"
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Görev 201 ile oluşturuldu', () => pm.response.to.have.status(201));", "const body = pm.response.json();", "pm.expect(body.data.id).to.be.a('string');", "pm.expect(body.data.status).to.eql('pending');", "pm.expect(body.data.assignee).to.eql('Ada Yılmaz');", "pm.collectionVariables.set('taskId', body.data.id);"] } }]
+    },
+    {
+      "name": "2 · Görevleri listele",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks?status=pending&priority=high&page=1&limit=10" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Görev listesi 200 döner', () => pm.response.to.have.status(200));", "const body = pm.response.json();", "pm.expect(body.data).to.be.an('array');", "pm.expect(body.pagination).to.have.property('total');", "pm.expect(body.data.length).to.be.at.most(10);"] } }]
+    },
+    {
+      "name": "3 · Görev detayını getir",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/{{taskId}}" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Görev detayı 200 döner', () => pm.response.to.have.status(200));", "pm.expect(pm.response.json().data.id).to.eql(pm.collectionVariables.get('taskId'));"] } }]
+    },
+    {
+      "name": "4 · Görevi güncelle",
+      "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"completed\",\n  \"priority\": \"medium\"\n}" }, "url": "{{baseUrl}}/api/tasks/{{taskId}}" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Görev 200 ile güncellendi', () => pm.response.to.have.status(200));", "pm.expect(pm.response.json().data.status).to.eql('completed');", "pm.expect(pm.response.json().data.priority).to.eql('medium');"] } }]
+    },
+    {
+      "name": "5 · Görevi sil",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tasks/{{taskId}}" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Görev 204 ile silindi', () => pm.response.to.have.status(204));"] } }]
+    }
+  ]
+}

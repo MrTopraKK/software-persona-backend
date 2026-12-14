@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow API · Test Raporu</title>
+  <style>
+    :root { color-scheme: light; --ink:#17231f; --muted:#60716a; --green:#16794c; --green-bg:#e7f6ee; --line:#dce6e0; --paper:#f5f8f6; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:850px; margin:48px auto; padding:0 22px; }
+    .eyebrow { color:var(--muted); font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { margin:8px 0 4px; font-size:clamp(28px,5vw,42px); line-height:1.15; }
+    .sub { color:var(--muted); margin:0 0 28px; }
+    .summary { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+    .card,.results { background:white; border:1px solid var(--line); border-radius:16px; }
+    .card { padding:18px; }
+    .card strong { display:block; font-size:28px; line-height:1.2; }
+    .card span { color:var(--muted); font-size:13px; }
+    .status { color:var(--green); }
+    .results { padding:8px 22px; }
+    .row { display:flex; align-items:flex-start; gap:13px; padding:15px 0; border-bottom:1px solid var(--line); }
+    .row:last-child { border:0; }
+    .check { color:var(--green); font-weight:800; }
+    small,footer { display:block; color:var(--muted); }
+    footer { margin-top:25px; font-size:13px; }
+    @media(max-width:600px) { main { margin:26px auto; } .summary { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">TaskFlow · Görev Yönetim API’si</div>
+    <h1>Test çalıştırma raporu</h1>
+    <p class="sub">14 Aralık 2026 · Node.js test runner ve Newman</p>
+    <section class="summary" aria-label="Test özeti">
+      <div class="card"><strong class="status">BAŞARILI</strong><span>Genel sonuç</span></div>
+      <div class="card"><strong>6 / 6</strong><span>Postman koleksiyon isteği</span></div>
+      <div class="card"><strong>0</strong><span>Başarısız doğrulama</span></div>
+    </section>
+    <h2>Postman koleksiyonu (Newman)</h2>
+    <section class="results">
+      <div class="row"><div class="check">✓</div><div><strong>Health check</strong><small>Servis 200 OK döndürdü.</small></div></div>
+      <div class="row"><div class="check">✓</div><div><strong>Görev oluşturma</strong><small>201 Created; UUID, varsayılan durum ve sorumlu alanı doğrulandı.</small></div></div>
+      <div class="row"><div class="check">✓</div><div><strong>Görev listeleme</strong><small>Filtre, sayfalama ve toplam kayıt metadatası doğrulandı.</small></div></div>
+      <div class="row"><div class="check">✓</div><div><strong>Görev detayı</strong><small>Oluşturulan görev kimliğiyle 200 OK döndü.</small></div></div>
+      <div class="row"><div class="check">✓</div><div><strong>Görev güncelleme</strong><small>Durum ve öncelik güncellendi.</small></div></div>
+      <div class="row"><div class="check">✓</div><div><strong>Görev silme</strong><small>204 No Content döndü.</small></div></div>
+    </section>
+    <h2>Otomatik API testi</h2>
+    <section class="results">
+      <div class="row"><div class="check">✓</div><div><strong>CRUD, doğrulama ve rapor özeti</strong><small>Node.js test runner görevi oluşturma, filtreleme, detay, güncelleme, silme ve hatalı istek senaryolarını geçti.</small></div></div>
+      <div class="row"><div class="check">✓</div><div><strong>JavaScript sözdizimi</strong><small><code>npm run check</code> başarıyla tamamlandı.</small></div></div>
+    </section>
+    <footer>Makine tarafından okunabilir Newman çıktısı: <code>docs/postman-run.json</code>. Newman, Postman koleksiyon biçimini çalıştırdı; Postman Web hesabıyla oturum açılmadı.</footer>
+  </main>
+</body>
+</html>
